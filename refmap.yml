@@ -1,0 +1,5 @@
+metainfo: KrugEffects/meta.yml
+main: KrugEffects/src/main.py
+assets: KrugEffects/res
+strings: KrugEffects/locales
+elyxbuilder: KrugEffects/.elyxbuilder

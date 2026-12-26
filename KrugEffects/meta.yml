@@ -1,0 +1,9 @@
+name: Эффекты в кружках
+description: "{description}"
+id: ityurin77_KrugEffects
+version: "0.1.0"
+author: "ityurin77"
+app_version: ">=12.5.1"
+sdk_version: ">=1.4.3.2"
+elyx_version: ">=0.9.2b"
+# icon: 

@@ -1,0 +1,16 @@
+zipFormat: eaf
+source: KrugEffects/src
+buildNameUncompiled: '{name}-{version}'
+buildNameCompiled: '{name}-{version}-3.11'
+ignoreAll:
+- KrugEffects/.elyxbuilder/cache/*
+compilationIgnore:
+- KrugEffects/src/main.py
+obfuscationConfig:
+  stripDocstrings: true
+  removeLogs: true
+  renameLocals: true
+  encodeStrings: true
+  encodeNumbers: true
+  zlibCompression: false
+  saveMapping: true
