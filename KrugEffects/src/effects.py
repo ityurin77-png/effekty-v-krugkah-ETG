@@ -98,3 +98,41 @@ def find_effect(plugin_id: str, effect_id: str):
         if effect["id"] == effect_id:
             return effect
     return None
+
+
+def effect_output_path(plugin_id: str, effect_id: str, ext: str = "mp4") -> str:
+    """Путь к обработанному файлу в каталоге кэша плагина (уникальный на каждый прогон)."""
+    import os
+    import time
+
+    import file_utils
+
+    cache_dir = file_utils.get_cache_dir()
+    os.makedirs(cache_dir, exist_ok=True)
+    stamp = int(time.time() * 1000)
+    return os.path.join(cache_dir, f"krugfx_{effect_id}_{stamp}.{ext}")
+
+
+def apply_effect(plugin_id: str, effect: dict, input_path: str, output_path: str):
+    """Накладывает эффект на файл кружка.
+
+    Возвращает (True, output_path), если эффект применён и output_path содержит
+    обработанное видео; иначе (False, None) — отправляется исходный файл.
+
+    Сейчас заглушка: всегда (False, None), процессинг видео ещё не реализован.
+
+    План реализации (этап 2, см. README):
+      1. Декодирование кадров через Android MediaExtractor + MediaCodec
+         (доступны из Python в Chaquopy как android.media.*);
+      2. Обработка пикселей numpy — формат плагина позволяет класть wheel-пакеты
+         (metainfo: `requirements` / `wheel_names`), т.е. numpy бандлится в .eaf;
+      3. Обратная перекодировка MediaCodec + склейка MediaMuxer (H.264+AAC,
+         квадратный кроп 360×360, как ожидает Telegram от кружка).
+
+    ВАЖНО (архитектура клиента): exteraGram/AyuGram грузят файл кружка на сервер
+    ЕЩЁ ВО ВРЕМЯ записи (потоковая загрузка TelegramRoundVideoUpload). Поэтому
+    мало подменить файл в момент отправки — нужно ещё аннулировать потоковую
+    загрузку исходника и отправить обработанный файл как новую загрузку
+    (getUploadInfo возвращает inputFile=null, если generation аннулирована).
+    """
+    return False, None
